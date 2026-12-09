@@ -19,4 +19,17 @@ export class CompteurService {
   ajouter(dto: { code: string; cpteurChiffre: number; statut: string }): Observable<string> {
     return this.http.post<string>(BASE_URL + '/compteur', dto);
   }
+
+  chercher(id: number): Observable<Compteur> {
+    return this.http.get<Compteur>(BASE_URL + '/compteur/' + id);
+  }
+
+  /** PUT /compteur/{id} : le backend ne met à jour que le code et le statut. */
+  modifier(id: number, dto: { code: string; statut: string }): Observable<string> {
+    return this.http.put(BASE_URL + '/compteur/' + id, dto, { responseType: 'text' });
+  }
+
+  supprimer(id: number): Observable<string> {
+    return this.http.delete(BASE_URL + '/compteur/' + id, { responseType: 'text' });
+  }
 }

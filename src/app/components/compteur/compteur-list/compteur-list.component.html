@@ -7,11 +7,16 @@
       <th>N° compteur</th>
       <th>Valeur actuelle</th>
       <th>Statut</th>
+      <th>Actions</th>
     </tr>
     <tr *ngFor="let compteur of compteurs">
       <td>{{ compteur.code }}</td>
       <td>{{ valeurActuelle(compteur) }}</td>
       <td>{{ compteur.statut }}</td>
+      <td class="actions">
+        <a class="btn-action" [routerLink]="['/compteur/edit', compteur.id]" title="Modifier"><i class="bi bi-pencil"></i></a>
+        <button class="btn-action btn-supprimer" (click)="supprimer(compteur)" title="Supprimer"><i class="bi bi-trash"></i></button>
+      </td>
     </tr>
   </table>
 

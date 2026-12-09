@@ -13,19 +13,21 @@ import { ReleveFormComponent } from './components/releve/releve-form/releve-form
 import { ReleveListComponent } from './components/releve/releve-list/releve-list.component';
 import { LoginComponent } from './components/login/login.component';
 import { DashboardComponent } from './components/dashboard/dashboard.component';
+import { authGuard } from './auth.guard';
 
 export const routes: Routes = [
   { path: 'login', component: LoginComponent },
-  { path: 'dashboard', component: DashboardComponent },
-  { path: 'utilisateur/add', component: UtilisateurFormComponent },
-  { path: 'utilisateur/list', component: UtilisateurListComponent },
-  { path: 'compteur/add', component: CompteurFormComponent },
-  { path: 'compteur/list', component: CompteurListComponent },
-  { path: 'payement/add', component: PayementFormComponent },
-  { path: 'payement/list', component: PayementListComponent },
-  { path: 'facture/list', component: FactureListComponent },
-  { path: 'releve/add', component: ReleveFormComponent },
-  { path: 'releve/list', component: ReleveListComponent },
+  { path: 'dashboard', component: DashboardComponent, canActivate: [authGuard] },
+  { path: 'utilisateur/add', component: UtilisateurFormComponent, canActivate: [authGuard] },
+  { path: 'utilisateur/list', component: UtilisateurListComponent, canActivate: [authGuard] },
+  { path: 'compteur/add', component: CompteurFormComponent, canActivate: [authGuard] },
+  { path: 'compteur/edit/:id', component: CompteurFormComponent, canActivate: [authGuard] },
+  { path: 'compteur/list', component: CompteurListComponent, canActivate: [authGuard] },
+  { path: 'payement/add', component: PayementFormComponent, canActivate: [authGuard] },
+  { path: 'payement/list', component: PayementListComponent, canActivate: [authGuard] },
+  { path: 'facture/list', component: FactureListComponent, canActivate: [authGuard] },
+  { path: 'releve/add', component: ReleveFormComponent, canActivate: [authGuard] },
+  { path: 'releve/list', component: ReleveListComponent, canActivate: [authGuard] },
   { path: '', redirectTo: 'login', pathMatch: 'full' }, // Page par défaut : Login
   { path: '**', redirectTo: 'login' } // Redirection pour les routes non trouvées
 ];

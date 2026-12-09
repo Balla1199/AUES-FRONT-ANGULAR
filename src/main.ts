@@ -1,9 +1,6 @@
 import { bootstrapApplication } from '@angular/platform-browser';
-import { provideHttpClient } from '@angular/common/http'; // ✅ Ajout de l'import
 import { AppComponent } from './app/app.component';
+import { appConfig } from './app/app.config';
 
-bootstrapApplication(AppComponent, {
-  providers: [
-    provideHttpClient() // ✅ Ajout du HttpClient globalement
-  ]
-}).catch(err => console.error(err));
+// appConfig fournit le routeur, HttpClient et l'intercepteur JWT.
+bootstrapApplication(AppComponent, appConfig).catch((err) => console.error(err));

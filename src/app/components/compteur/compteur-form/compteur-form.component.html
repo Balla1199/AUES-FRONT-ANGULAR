@@ -1,5 +1,5 @@
 <div class="bloc">
-  <h2>Ajouter un compteur</h2>
+  <h2>{{ enModification ? 'Modifier le compteur' : 'Ajouter un compteur' }}</h2>
 
   <div class="erreur" *ngIf="erreurs">{{ erreurs }}</div>
   <div class="succes" *ngIf="succes">{{ succes }}</div>
@@ -10,7 +10,7 @@
       <input type="text" formControlName="code" placeholder="ex. 125" />
     </div>
     <div class="champ">
-      <label>Valeur initiale</label>
+      <label>{{ enModification ? 'Valeur actuelle' : 'Valeur initiale' }}</label>
       <input type="number" formControlName="cpteurChiffre" min="0" />
     </div>
     <div class="champ">

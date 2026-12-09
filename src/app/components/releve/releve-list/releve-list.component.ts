@@ -18,6 +18,20 @@ export class ReleveListComponent implements OnInit {
   constructor(private service: ReleveService) {}
 
   ngOnInit(): void {
+    this.charger();
+  }
+
+  supprimer(releve: Releve): void {
+    if (!confirm('Supprimer le relevé n° ' + releve.id + ' ?')) return;
+    this.erreur = '';
+    this.service.supprimer(releve.id).subscribe({
+      next: () => this.charger(),
+      error: () =>
+        (this.erreur = 'Suppression impossible : une facture est déjà liée à ce relevé.'),
+    });
+  }
+
+  private charger(): void {
     this.service.toutes().subscribe({
       next: (releves) => (this.releves = releves),
       error: () => (this.erreur = 'Impossible de charger les relevés.'),

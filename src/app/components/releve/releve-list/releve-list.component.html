@@ -9,6 +9,7 @@
       <th>Valeur relevée</th>
       <th>Unités consommées</th>
       <th>Tarif</th>
+      <th>Action</th>
     </tr>
     <tr *ngFor="let releve of releves">
       <td>{{ releve.id }}</td>
@@ -16,6 +17,9 @@
       <td>{{ releve.valLorsRelev }}</td>
       <td>{{ releve.unite_consomme }} m³</td>
       <td>{{ releve.tarif }} FCFA/m³</td>
+      <td class="actions">
+        <button class="btn-action btn-supprimer" (click)="supprimer(releve)" title="Supprimer"><i class="bi bi-trash"></i></button>
+      </td>
     </tr>
   </table>
 

@@ -19,4 +19,8 @@ export class ReleveService {
   ajouter(dto: { numero_compteur: string; valLorsRelev: number; tarif: number }): Observable<string> {
     return this.http.post<string>(BASE_URL + '/releves', dto);
   }
+
+  supprimer(id: number): Observable<string> {
+    return this.http.delete(BASE_URL + '/releves/' + id, { responseType: 'text' });
+  }
 }

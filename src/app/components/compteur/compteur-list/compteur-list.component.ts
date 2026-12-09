@@ -18,6 +18,21 @@ export class CompteurListComponent implements OnInit {
   constructor(private service: CompteurService) {}
 
   ngOnInit(): void {
+    this.charger();
+  }
+
+  supprimer(compteur: Compteur): void {
+    if (!confirm('Supprimer le compteur ' + compteur.code + ' ?')) return;
+    this.erreur = '';
+    this.service.supprimer(compteur.id).subscribe({
+      next: () => this.charger(),
+      error: () =>
+        (this.erreur =
+          'Suppression impossible : ce compteur a probablement des relevés ou des factures.'),
+    });
+  }
+
+  private charger(): void {
     this.service.toutes().subscribe({
       next: (compteurs) => (this.compteurs = compteurs),
       error: () => (this.erreur = 'Impossible de charger les compteurs.'),
