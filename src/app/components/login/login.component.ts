@@ -58,9 +58,14 @@ export class LoginComponent {
           this.erreur = 'Réponse inattendue du serveur.';
         }
       },
-      error: () => {
+      error: (err) => {
         this.enCours = false;
-        this.erreur = 'Numéro ou mot de passe incorrect.';
+        // 401/403 = identifiants refusés ; sinon le backend est injoignable ou ce n'est pas lui
+        // (ex. 405 quand le port du proxy pointe vers un autre service).
+        this.erreur =
+          err?.status === 401 || err?.status === 403
+            ? 'Numéro ou mot de passe incorrect.'
+            : 'Serveur AUES injoignable (code ' + (err?.status ?? '?') + '). Vérifiez que le backend tourne sur le port 8081.';
       },
     });
   }
