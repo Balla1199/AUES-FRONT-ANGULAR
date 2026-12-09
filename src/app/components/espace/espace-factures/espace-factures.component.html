@@ -4,24 +4,20 @@
   <div class="erreur" *ngIf="erreur">{{ erreur }}</div>
   <div class="succes" *ngIf="succes">{{ succes }}</div>
 
+  <div class="attente" *ngIf="attente">{{ attente }}</div>
+
   <div class="panneau" *ngIf="enPaiement">
     <h3>Payer la facture {{ enPaiement.numero }}</h3>
-    <p class="vide">Reste à payer : <b>{{ enFrancs(reste(enPaiement)) }}</b></p>
-    <div class="double-colonne">
-      <div class="champ">
-        <label>Montant (FCFA)</label>
-        <input type="number" [(ngModel)]="montant" min="1" [max]="reste(enPaiement)" />
-      </div>
-      <div class="champ">
-        <label>Moyen de paiement</label>
-        <select [(ngModel)]="mode">
-          <option value="MobileMoney">Mobile Money</option>
-          <option value="Virement">Virement</option>
-        </select>
-      </div>
+    <p class="vide">Reste à payer : <b>{{ enFrancs(reste(enPaiement)) }}</b> — vous pouvez payer en plusieurs fois.</p>
+    <div class="champ" style="max-width: 280px">
+      <label>Montant (FCFA)</label>
+      <input type="number" [(ngModel)]="montant" min="1" step="1" [max]="reste(enPaiement)" />
     </div>
+    <p class="vide">Vous allez être redirigé vers Orange Money pour valider le paiement avec votre code secret.</p>
     <div class="actions">
-      <button class="btn-principal" (click)="payer()" [disabled]="enCours">Confirmer le paiement</button>
+      <button class="btn-orange" (click)="payer()" [disabled]="enCours">
+        <span class="pastille-om">OM</span> {{ enCours ? 'Redirection…' : 'Payer avec Orange Money' }}
+      </button>
       <button class="btn-secondaire" (click)="enPaiement = null">Annuler</button>
     </div>
   </div>

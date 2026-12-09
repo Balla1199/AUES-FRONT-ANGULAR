@@ -19,7 +19,7 @@
       <td>{{ payement.id }}</td>
       <td>{{ payement.date | date:'dd/MM/yyyy à HH:mm' }}</td>
       <td>{{ payement.montant }} FCFA</td>
-      <td>{{ payement.mode }}</td>
+      <td>{{ libelles[payement.mode] || payement.mode }}</td>
       <td>{{ payement.payeur || '—' }}</td>
       <td>#{{ payement.idFact }}</td>
       <td>

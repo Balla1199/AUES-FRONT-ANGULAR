@@ -1,3 +1,4 @@
+import { LIBELLES_MODES } from '../../../models/facture';
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
@@ -12,6 +13,7 @@ import { Payement } from '../../../models/payement';
   styleUrl: './payement-list.component.css',
 })
 export class PayementListComponent implements OnInit {
+  libelles = LIBELLES_MODES;
   payements: Payement[] = [];
   erreur = '';
   succes = '';

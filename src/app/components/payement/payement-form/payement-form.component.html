@@ -24,7 +24,7 @@
       <label>Mode de paiement</label>
       <select formControlName="mode">
         <option value="" disabled>Choisir le mode…</option>
-        <option *ngFor="let mode of modes" [value]="mode">{{ mode }}</option>
+        <option *ngFor="let mode of modes" [value]="mode">{{ libelles[mode] || mode }}</option>
       </select>
     </div>
     <div class="champ">

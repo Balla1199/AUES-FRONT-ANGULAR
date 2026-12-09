@@ -69,3 +69,14 @@ td { padding: 8px 12px; border-top: 1px solid #e5e9e6; font-size: 13px; }
 
 .profil dt { color: #61705f; font-size: 13px; }
 .profil dd { font-size: 15px; margin-bottom: 12px; }
+
+/* Orange Money */
+.btn-orange {
+  background: #ff7900; color: white; border: none; border-radius: 8px;
+  padding: 9px 16px; cursor: pointer; font-weight: bold; display: inline-flex; align-items: center; gap: 8px;
+}
+.btn-orange:disabled { opacity: 0.7; cursor: wait; }
+.pastille-om {
+  background: white; color: #ff7900; border-radius: 4px; padding: 1px 5px; font-size: 11px; font-weight: bold;
+}
+.attente { background: #fff3cd; color: #7a5a00; padding: 10px 14px; border-radius: 8px; margin-bottom: 12px; }

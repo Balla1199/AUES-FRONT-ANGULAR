@@ -21,6 +21,7 @@ export class EspacePaiementsComponent implements OnInit {
 
   readonly libellesModes: Record<string, string> = {
     Especes: 'Espèces',
+    OrangeMoney: 'Orange Money',
     MobileMoney: 'Mobile Money',
     Virement: 'Virement',
     Cheque: 'Chèque',

@@ -3,7 +3,7 @@ export interface Payement {
   id: number;
   date: string;
   montant: number;
-  /** 'Especes' | 'MobileMoney' | 'Virement' | 'Cheque' */
+  /** 'Especes' | 'OrangeMoney' | 'MobileMoney' (ancien) | 'Virement' | 'Cheque' */
   mode: string;
   /** 'Effectuer' | 'Annule' */
   statutPay: string;

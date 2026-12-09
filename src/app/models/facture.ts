@@ -12,5 +12,14 @@ export interface Facture {
   numeroCompteur: string;
 }
 
-export const MODES_PAIEMENT = ['Especes', 'MobileMoney', 'Virement', 'Cheque'] as const;
+export const MODES_PAIEMENT = ['Especes', 'OrangeMoney', 'Virement', 'Cheque'] as const;
+
+/** Libellés lisibles des modes de paiement. */
+export const LIBELLES_MODES: Record<string, string> = {
+  Especes: 'Espèces',
+  OrangeMoney: 'Orange Money',
+  MobileMoney: 'Mobile Money',
+  Virement: 'Virement',
+  Cheque: 'Chèque',
+};
 export const STATUTS_FACTURE = ['Payee', 'Impayee'] as const;

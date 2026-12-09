@@ -5,7 +5,7 @@ import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angula
 import { PayementService } from '../../../services/payement.service';
 import { FactureService } from '../../../services/facture.service';
 import { Payement } from '../../../models/payement';
-import { Facture, MODES_PAIEMENT } from '../../../models/facture';
+import { Facture, MODES_PAIEMENT, LIBELLES_MODES } from '../../../models/facture';
 
 @Component({
   selector: 'app-payement-form',
@@ -19,6 +19,7 @@ export class PayementFormComponent implements OnInit {
   facturesImpayees: Facture[] = [];
   erreurs: string[] = [];
   succes = '';
+  libelles = LIBELLES_MODES;
   modes = MODES_PAIEMENT;
 
   constructor(
