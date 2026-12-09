@@ -1,0 +1,38 @@
+<div class="bloc">
+  <div class="barre-actions">
+    <button class="btn-secondaire" (click)="retour()"><i class="bi bi-arrow-left"></i> Retour</button>
+    <button class="btn-principal" (click)="imprimer()" [disabled]="!facture"><i class="bi bi-printer"></i> Imprimer / PDF</button>
+  </div>
+  <div class="erreur" *ngIf="erreur">{{ erreur }}</div>
+
+  <div class="feuille" *ngIf="facture">
+    <div class="entete">
+      <img src="assets/Logo1.png" alt="AUES" />
+      <div>
+        <h1>Facture d'eau</h1>
+        <div class="numero">{{ facture.numero }}</div>
+      </div>
+    </div>
+
+    <table class="infos">
+      <tr><th>Compteur</th><td>{{ facture.numeroCompteur }}</td></tr>
+      <tr><th>Date d'émission</th><td>{{ facture.dateTrs | date:'dd/MM/yyyy' }}</td></tr>
+      <tr><th>Échéance</th><td>{{ facture.dateEcheance | date:'dd/MM/yyyy' }}</td></tr>
+      <tr>
+        <th>Statut</th>
+        <td><span class="badge" [class.payee]="facture.statut === 'Payee'">{{ facture.statut === 'Payee' ? 'Payée' : 'Impayée' }}</span></td>
+      </tr>
+    </table>
+
+    <table class="montants">
+      <tr><td>Montant de la facture</td><td>{{ enFrancs(facture.montant) }}</td></tr>
+      <tr><td>Déjà payé</td><td>{{ enFrancs(facture.montantPaye) }}</td></tr>
+      <tr class="total"><td>Reste à payer</td><td>{{ enFrancs(reste) }}</td></tr>
+    </table>
+
+    <p class="pied">
+      Association des usagers de l'eau (AUES) — document édité le {{ aujourdHui | date:'dd/MM/yyyy' }}.<br />
+      Paiement possible en espèces auprès de l'association, par Mobile Money ou virement depuis votre espace abonné.
+    </p>
+  </div>
+</div>

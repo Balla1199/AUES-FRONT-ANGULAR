@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, RouterLink } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { EspaceService } from '../../../services/espace.service';
 import { Facture } from '../../../models/facture';
@@ -10,7 +10,7 @@ import { enFrancs } from '../format';
 @Component({
   selector: 'app-espace-factures',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, RouterLink],
   templateUrl: './espace-factures.component.html',
   styleUrl: '../espace.css',
 })

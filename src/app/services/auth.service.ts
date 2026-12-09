@@ -39,6 +39,11 @@ export class AuthService {
       .pipe(tap((profil) => localStorage.setItem(PROFIL_KEY, JSON.stringify(profil))));
   }
 
+  /** Changement de mot de passe de l'utilisateur connecté. */
+  changerMotDePasse(ancien: string, nouveau: string): Observable<string> {
+    return this.http.post(BASE_URL + '/mon-espace/mot-de-passe', { ancien, nouveau }, { responseType: 'text' });
+  }
+
   get token(): string | null {
     return localStorage.getItem(TOKEN_KEY);
   }

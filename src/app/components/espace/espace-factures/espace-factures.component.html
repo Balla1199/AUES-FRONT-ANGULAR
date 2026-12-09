@@ -46,6 +46,7 @@
         </td>
         <td>
           <button class="btn-payer" *ngIf="f.statut === 'Impayee'" (click)="ouvrir(f)">Payer</button>
+          <a class="lien" [routerLink]="['/espace/factures', f.id, 'imprimer']" title="Imprimer" style="margin-left:8px"><i class="bi bi-printer"></i></a>
         </td>
       </tr>
     </table>

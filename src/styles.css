@@ -1,1 +1,7 @@
 /* You can add global styles to this file, and also import other style files */
+
+/* Impression d'une facture : seule la feuille est imprimée (pas de menu ni de barre). */
+@media print {
+  app-sidebar, app-navbar { display: none !important; }
+  body { background: white !important; }
+}

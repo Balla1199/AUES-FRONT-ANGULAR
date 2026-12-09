@@ -20,6 +20,11 @@ export class ReleveService {
     return this.http.post(BASE_URL + '/releves', dto, { responseType: 'text' });
   }
 
+  /** Correction du dernier relevé d'un compteur (facture recalculée si non payée). */
+  corriger(id: number, dto: { valLorsRelev: number; tarif: number }): Observable<string> {
+    return this.http.put(BASE_URL + '/releves/' + id, dto, { responseType: 'text' });
+  }
+
   supprimer(id: number): Observable<string> {
     return this.http.delete(BASE_URL + '/releves/' + id, { responseType: 'text' });
   }

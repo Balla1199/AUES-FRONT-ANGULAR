@@ -75,3 +75,15 @@ td {
   border-color: #c0392b;
   color: #c0392b;
 }
+
+.succes { background: #d7ecd7; color: #1b5e20; padding: 10px 14px; border-radius: 8px; margin-bottom: 12px; }
+.panneau-correction {
+  background: white; border-radius: 10px; padding: 14px 16px; margin-bottom: 16px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+}
+.panneau-correction h3 { font-size: 15px; color: #333; }
+.panneau-correction .ligne { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; }
+.panneau-correction label { display: flex; flex-direction: column; font-size: 13px; gap: 4px; }
+.panneau-correction input { padding: 7px 10px; border: 1px solid #cfd8d0; border-radius: 8px; width: 150px; }
+.btn-principal { background: #159435; color: white; border: none; border-radius: 8px; padding: 8px 14px; cursor: pointer; }
+.btn-secondaire { background: white; color: #159435; border: 1px solid #159435; border-radius: 8px; padding: 8px 14px; cursor: pointer; }

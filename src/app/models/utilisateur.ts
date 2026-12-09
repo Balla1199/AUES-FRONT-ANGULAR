@@ -6,6 +6,8 @@ export interface Utilisateur {
   telephone: string;
   /** Rôle : 'ADMINISTRATEUR' | 'CLIENT' */
   role: string;
+  /** Compteurs rattachés (entité brute). */
+  compteurs?: { id: number; code: string; statut: string }[];
 }
 
 /** Corps de POST /inscrire (champs de UtilisateurDTO). */

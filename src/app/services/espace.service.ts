@@ -33,6 +33,10 @@ export class EspaceService {
     return this.http.get<Payement[]>(BASE_URL + '/payements');
   }
 
+  facture(id: number): Observable<Facture> {
+    return this.http.get<Facture>(BASE_URL + '/factures/' + id);
+  }
+
   payer(idFacture: number, montant: number, mode: string): Observable<Payement> {
     return this.http.post<Payement>(BASE_URL + '/factures/' + idFacture + '/payer', { montant, mode });
   }

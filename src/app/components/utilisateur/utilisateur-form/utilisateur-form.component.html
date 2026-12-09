@@ -1,5 +1,5 @@
 <div class="bloc">
-  <h2>Inscrire un utilisateur</h2>
+  <h2>{{ enModification ? "Modifier l'utilisateur" : 'Inscrire un utilisateur' }}</h2>
 
   <div class="erreur" *ngIf="erreurs">{{ erreurs }}</div>
   <div class="succes" *ngIf="succes">{{ succes }}</div>
@@ -17,7 +17,7 @@
       <label>Numéro de téléphone (identifiant de connexion)</label>
       <input type="text" formControlName="telephone" placeholder="ex. 0123456789" />
     </div>
-    <div class="champ">
+    <div class="champ" *ngIf="!enModification">
       <label>Mot de passe</label>
       <input type="password" formControlName="password" />
     </div>
@@ -29,14 +29,14 @@
       </select>
     </div>
     <div class="champ" *ngIf="utilisateurForm.value.role === 'CLIENT'">
-      <label>Compteur à rattacher (facultatif)</label>
+      <label>{{ enModification ? 'Rattacher un compteur supplémentaire (actuels : ' + (compteursActuels || 'aucun') + ')' : 'Compteur à rattacher (facultatif)' }}</label>
       <select formControlName="numeroCompteur">
         <option value="">Aucun pour l'instant</option>
         <option *ngFor="let code of compteursLibres" [value]="code">{{ code }}</option>
       </select>
     </div>
     <div class="actions">
-      <button type="submit" class="btn-principal">Inscrire</button>
+      <button type="submit" class="btn-principal">{{ enModification ? 'Enregistrer' : 'Inscrire' }}</button>
       <a class="lien-retour" routerLink="/utilisateur/list">Voir les utilisateurs</a>
     </div>
   </form>

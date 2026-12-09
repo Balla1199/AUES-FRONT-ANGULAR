@@ -1,6 +1,18 @@
 <div class="bloc">
   <h2>Relevés de compteurs</h2>
   <div class="erreur" *ngIf="erreur">{{ erreur }}</div>
+  <div class="succes" *ngIf="succes">{{ succes }}</div>
+
+  <div class="panneau-correction" *ngIf="enCorrection">
+    <h3>Corriger le relevé n° {{ enCorrection.id }}</h3>
+    <p class="vide">Possible pour le dernier relevé d'un compteur, tant que sa facture n'a reçu aucun paiement. La facture est recalculée.</p>
+    <div class="ligne">
+      <label>Index relevé <input type="number" [(ngModel)]="nouvelIndex" step="0.1" /></label>
+      <label>Tarif (FCFA/m³) <input type="number" [(ngModel)]="nouveauTarif" step="0.1" /></label>
+      <button class="btn-principal" (click)="corriger()">Enregistrer</button>
+      <button class="btn-secondaire" (click)="enCorrection = null">Annuler</button>
+    </div>
+  </div>
 
   <table *ngIf="releves.length; else aucun">
     <tr>
@@ -14,10 +26,11 @@
     <tr *ngFor="let releve of releves">
       <td>{{ releve.id }}</td>
       <td>{{ releve.date | date:'dd/MM/yyyy HH:mm' }}</td>
-      <td>{{ releve.valLorsRelev }}</td>
+      <td>{{ indexReleve(releve) }}</td>
       <td>{{ releve.unite_consomme }} m³</td>
       <td>{{ releve.tarif }} FCFA/m³</td>
       <td class="actions">
+        <button class="btn-action" (click)="ouvrirCorrection(releve)" title="Corriger"><i class="bi bi-pencil"></i></button>
         <button class="btn-action btn-supprimer" (click)="supprimer(releve)" title="Supprimer"><i class="bi bi-trash"></i></button>
       </td>
     </tr>

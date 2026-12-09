@@ -26,10 +26,10 @@
         <span class="badge badge-payee" *ngIf="facture.statut === 'Payee'">Payée</span>
         <span class="badge badge-impayee" *ngIf="facture.statut === 'Impayee'">Impayée</span>
       </td>
-      <td *ngIf="facture.statut === 'Impayee'">
-        <a class="btn-payer" [routerLink]="['/payement/add']" [queryParams]="{ facture: facture.id }"> payer </a>
+      <td class="actions">
+        <a class="btn-payer" *ngIf="facture.statut === 'Impayee'" [routerLink]="['/payement/add']" [queryParams]="{ facture: facture.id }"> payer </a>
+        <a class="btn-imprimer" [routerLink]="['/facture/imprimer', facture.id]" title="Imprimer"><i class="bi bi-printer"></i></a>
       </td>
-      <td *ngIf="facture.statut === 'Payee'">—</td>
     </tr>
   </table>
 
