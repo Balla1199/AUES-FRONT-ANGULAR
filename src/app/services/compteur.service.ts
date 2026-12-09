@@ -17,7 +17,7 @@ export class CompteurService {
 
   /** POST /compteur {code, cpteurChiffre, statut} */
   ajouter(dto: { code: string; cpteurChiffre: number; statut: string }): Observable<string> {
-    return this.http.post<string>(BASE_URL + '/compteur', dto);
+    return this.http.post(BASE_URL + '/compteur', dto, { responseType: 'text' });
   }
 
   chercher(id: number): Observable<Compteur> {

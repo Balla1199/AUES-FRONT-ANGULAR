@@ -1,0 +1,59 @@
+<div class="bloc">
+  <h2>Bonjour {{ nom }}</h2>
+  <p class="sous-titre">Suivez votre consommation d'eau et réglez vos factures.</p>
+  <div class="erreur" *ngIf="erreur">{{ erreur }}</div>
+
+  <div class="grille-cartes" *ngIf="resume">
+    <div class="carte">
+      <i class="bi bi-droplet"></i>
+      <div class="valeur">{{ resume.consommationTotale | number:'1.0-2' }} m³</div>
+      <div class="libelle">Eau consommée</div>
+    </div>
+    <div class="carte">
+      <i class="bi bi-receipt"></i>
+      <div class="valeur" [class.alerte]="resume.nbFacturesImpayees > 0">{{ resume.nbFacturesImpayees }}</div>
+      <div class="libelle">Facture(s) à régler sur {{ resume.nbFactures }}</div>
+    </div>
+    <div class="carte">
+      <i class="bi bi-exclamation-circle"></i>
+      <div class="valeur" [class.alerte]="resume.montantImpaye > 0">{{ enFrancs(resume.montantImpaye) }}</div>
+      <div class="libelle">Reste à payer</div>
+    </div>
+    <div class="carte">
+      <i class="bi bi-check2-circle"></i>
+      <div class="valeur">{{ enFrancs(resume.montantPaye) }}</div>
+      <div class="libelle">Déjà payé</div>
+    </div>
+  </div>
+
+  <div class="double-colonne">
+    <div class="panneau">
+      <h3>Mes compteurs</h3>
+      <table *ngIf="compteurs.length; else aucunCompteur">
+        <tr><th>N° compteur</th><th>Index actuel</th><th>Statut</th></tr>
+        <tr *ngFor="let c of compteurs">
+          <td class="numero">{{ c.code }}</td>
+          <td>{{ c.valeur | number:'1.0-2' }} m³</td>
+          <td>{{ c.statut === 'Active' ? 'Actif' : 'Inactif' }}</td>
+        </tr>
+      </table>
+      <ng-template #aucunCompteur>
+        <p class="vide">Aucun compteur n'est encore rattaché à votre compte. Contactez l'association.</p>
+      </ng-template>
+    </div>
+
+    <div class="panneau">
+      <h3>Factures à régler</h3>
+      <table *ngIf="aRegler.length; else rienARegler">
+        <tr><th>N° facture</th><th>Échéance</th><th>Reste</th><th></th></tr>
+        <tr *ngFor="let f of aRegler">
+          <td class="numero">{{ f.numero }}</td>
+          <td>{{ f.dateEcheance | date:'dd/MM/yyyy' }}</td>
+          <td>{{ enFrancs(f.montant - f.montantPaye) }}</td>
+          <td><a class="btn-payer" routerLink="/espace/factures" [queryParams]="{ payer: f.id }">Payer</a></td>
+        </tr>
+      </table>
+      <ng-template #rienARegler><p class="vide">Vous êtes à jour : aucune facture à régler.</p></ng-template>
+    </div>
+  </div>
+</div>

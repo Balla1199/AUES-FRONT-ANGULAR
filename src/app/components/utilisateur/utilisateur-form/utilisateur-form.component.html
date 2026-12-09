@@ -28,6 +28,13 @@
         <option value="ADMINISTRATEUR">ADMINISTRATEUR</option>
       </select>
     </div>
+    <div class="champ" *ngIf="utilisateurForm.value.role === 'CLIENT'">
+      <label>Compteur à rattacher (facultatif)</label>
+      <select formControlName="numeroCompteur">
+        <option value="">Aucun pour l'instant</option>
+        <option *ngFor="let code of compteursLibres" [value]="code">{{ code }}</option>
+      </select>
+    </div>
     <div class="actions">
       <button type="submit" class="btn-principal">Inscrire</button>
       <a class="lien-retour" routerLink="/utilisateur/list">Voir les utilisateurs</a>

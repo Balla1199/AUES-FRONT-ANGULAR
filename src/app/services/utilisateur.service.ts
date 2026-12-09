@@ -18,6 +18,7 @@ export class UtilisateurService {
 
   /** POST /inscrire (réservé aux administrateurs côté backend). */
   inscrire(dto: UtilisateurInscription): Observable<string> {
-    return this.http.post<string>(BASE_URL + '/inscrire', dto);
+    // Le backend répond en texte brut : sans responseType 'text', un succès passait en erreur.
+    return this.http.post(BASE_URL + '/inscrire', dto, { responseType: 'text' });
   }
 }

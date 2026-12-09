@@ -1,0 +1,12 @@
+<div class="bloc">
+  <h2>Mon profil</h2>
+  <p class="sous-titre">Pour modifier ces informations, adressez-vous à l'association.</p>
+  <div class="panneau" *ngIf="profil">
+    <dl class="profil">
+      <dt>Nom</dt><dd>{{ profil.nom }}</dd>
+      <dt>Téléphone (identifiant de connexion)</dt><dd>{{ profil.telephone }}</dd>
+      <dt>Adresse</dt><dd>{{ profil.adresse }}</dd>
+      <dt>Type de compte</dt><dd>{{ profil.role === 'ADMINISTRATEUR' ? 'Administrateur' : 'Abonné' }}</dd>
+    </dl>
+  </div>
+</div>

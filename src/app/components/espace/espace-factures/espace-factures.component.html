@@ -1,0 +1,54 @@
+<div class="bloc">
+  <h2>Mes factures</h2>
+  <p class="sous-titre">Réglez vos factures en une ou plusieurs fois avant l'échéance.</p>
+  <div class="erreur" *ngIf="erreur">{{ erreur }}</div>
+  <div class="succes" *ngIf="succes">{{ succes }}</div>
+
+  <div class="panneau" *ngIf="enPaiement">
+    <h3>Payer la facture {{ enPaiement.numero }}</h3>
+    <p class="vide">Reste à payer : <b>{{ enFrancs(reste(enPaiement)) }}</b></p>
+    <div class="double-colonne">
+      <div class="champ">
+        <label>Montant (FCFA)</label>
+        <input type="number" [(ngModel)]="montant" min="1" [max]="reste(enPaiement)" />
+      </div>
+      <div class="champ">
+        <label>Moyen de paiement</label>
+        <select [(ngModel)]="mode">
+          <option value="MobileMoney">Mobile Money</option>
+          <option value="Virement">Virement</option>
+        </select>
+      </div>
+    </div>
+    <div class="actions">
+      <button class="btn-principal" (click)="payer()" [disabled]="enCours">Confirmer le paiement</button>
+      <button class="btn-secondaire" (click)="enPaiement = null">Annuler</button>
+    </div>
+  </div>
+
+  <div class="panneau">
+    <table *ngIf="factures.length; else aucune">
+      <tr>
+        <th>N° facture</th><th>Compteur</th><th>Émission</th><th>Échéance</th>
+        <th>Montant</th><th>Payé</th><th>Reste</th><th>Statut</th><th></th>
+      </tr>
+      <tr *ngFor="let f of factures">
+        <td class="numero">{{ f.numero }}</td>
+        <td>{{ f.numeroCompteur }}</td>
+        <td>{{ f.dateTrs | date:'dd/MM/yyyy' }}</td>
+        <td>{{ f.dateEcheance | date:'dd/MM/yyyy' }}</td>
+        <td>{{ enFrancs(f.montant) }}</td>
+        <td>{{ enFrancs(f.montantPaye) }}</td>
+        <td>{{ enFrancs(reste(f)) }}</td>
+        <td>
+          <span class="badge badge-payee" *ngIf="f.statut === 'Payee'">Payée</span>
+          <span class="badge badge-impayee" *ngIf="f.statut === 'Impayee'">Impayée</span>
+        </td>
+        <td>
+          <button class="btn-payer" *ngIf="f.statut === 'Impayee'" (click)="ouvrir(f)">Payer</button>
+        </td>
+      </tr>
+    </table>
+    <ng-template #aucune><p class="vide">Aucune facture pour le moment.</p></ng-template>
+  </div>
+</div>

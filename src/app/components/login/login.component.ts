@@ -26,8 +26,8 @@ export class LoginComponent {
       telephone: ['', Validators.required],
       password: ['', Validators.required],
     });
-    if (this.service.estConnecte()) {
-      this.router.navigate(['/dashboard']);
+    if (this.service.estConnecte() && this.service.profil) {
+      this.router.navigate([this.service.accueil]);
     }
   }
 
@@ -44,7 +44,15 @@ export class LoginComponent {
         const bearer = (reponse as any)?.bearer;
         if (bearer) {
           this.service.enregistrerSession(bearer, this.loginForm.value.telephone);
-          this.router.navigate(['/dashboard']);
+          // Le rôle (admin / abonné) décide de la page d'accueil.
+          this.service.chargerProfil().subscribe({
+            next: () => this.router.navigate([this.service.accueil]),
+            error: () => {
+              this.service.seDeconnecter();
+              this.enCours = false;
+              this.erreur = 'Impossible de récupérer votre profil.';
+            },
+          });
         } else {
           this.enCours = false;
           this.erreur = 'Réponse inattendue du serveur.';

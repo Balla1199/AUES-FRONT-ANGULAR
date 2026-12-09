@@ -1,8 +1,9 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
 import { UtilisateurService } from '../../../services/utilisateur.service';
+import { CompteurService } from '../../../services/compteur.service';
 
 @Component({
   selector: 'app-utilisateur-form',
@@ -11,18 +12,35 @@ import { UtilisateurService } from '../../../services/utilisateur.service';
   templateUrl: './utilisateur-form.component.html',
   styleUrl: './utilisateur-form.component.css',
 })
-export class UtilisateurFormComponent {
+export class UtilisateurFormComponent implements OnInit {
+  /** Compteurs libres (inactifs) : le backend les active en les rattachant. */
+  compteursLibres: string[] = [];
   utilisateurForm: FormGroup;
   erreurs = '';
   succes = '';
 
-  constructor(private service: UtilisateurService, private fb: FormBuilder) {
+  constructor(
+    private service: UtilisateurService,
+    private compteurService: CompteurService,
+    private fb: FormBuilder
+  ) {
     this.utilisateurForm = this.fb.group({
       nom: ['', Validators.required],
       adresse: ['', Validators.required],
       telephone: ['', Validators.required],
       password: ['', [Validators.required, Validators.minLength(6)]],
       role: ['CLIENT', Validators.required],
+      numeroCompteur: [''],
+    });
+  }
+
+  ngOnInit(): void {
+    this.chargerCompteurs();
+  }
+
+  private chargerCompteurs(): void {
+    this.compteurService.toutes().subscribe({
+      next: (c) => (this.compteursLibres = c.filter((x) => x.statut === 'Inactive').map((x) => x.code)),
     });
   }
 
@@ -36,7 +54,8 @@ export class UtilisateurFormComponent {
     this.service.inscrire(this.utilisateurForm.value).subscribe({
       next: (reponse) => {
         this.succes = typeof reponse === 'string' ? reponse : 'Utilisateur inscrit avec succès.';
-        this.utilisateurForm.reset({ nom: '', adresse: '', telephone: '', password: '', role: 'CLIENT' });
+        this.utilisateurForm.reset({ nom: '', adresse: '', telephone: '', password: '', role: 'CLIENT', numeroCompteur: '' });
+        this.chargerCompteurs();
       },
       error: (err) => {
         this.erreurs =

@@ -6,38 +6,25 @@
 
     <!-- Navigation Links -->
     <ul class="nav flex-column">
+      <!-- Administration -->
+      <ng-container *ngIf="estAdmin">
+        <li class="nav-item"><a class="nav-link" routerLink="/dashboard" routerLinkActive="active"><i class="bi bi-house"></i> Dashboard</a></li>
+        <li class="nav-item"><a class="nav-link" routerLink="/utilisateur/list" routerLinkActive="active"><i class="bi bi-people"></i> Utilisateurs</a></li>
+        <li class="nav-item"><a class="nav-link" routerLink="/compteur/list" routerLinkActive="active"><i class="bi bi-speedometer2"></i> Compteurs</a></li>
+        <li class="nav-item"><a class="nav-link" routerLink="/releve/list" routerLinkActive="active"><i class="bi bi-journal-text"></i> Relevés</a></li>
+        <li class="nav-item"><a class="nav-link" routerLink="/facture/list" routerLinkActive="active"><i class="bi bi-receipt"></i> Factures</a></li>
+        <li class="nav-item"><a class="nav-link" routerLink="/payement/list" routerLinkActive="active"><i class="bi bi-credit-card"></i> Paiements</a></li>
+      </ng-container>
+      <!-- Espace abonné -->
+      <ng-container *ngIf="!estAdmin">
+        <li class="nav-item"><a class="nav-link" routerLink="/espace/accueil" routerLinkActive="active"><i class="bi bi-house"></i> Accueil</a></li>
+        <li class="nav-item"><a class="nav-link" routerLink="/espace/consommation" routerLinkActive="active"><i class="bi bi-droplet"></i> Ma consommation</a></li>
+        <li class="nav-item"><a class="nav-link" routerLink="/espace/factures" routerLinkActive="active"><i class="bi bi-receipt"></i> Mes factures</a></li>
+        <li class="nav-item"><a class="nav-link" routerLink="/espace/paiements" routerLinkActive="active"><i class="bi bi-credit-card"></i> Mes paiements</a></li>
+      </ng-container>
+      <li class="nav-item"><a class="nav-link" routerLink="/espace/profil" routerLinkActive="active"><i class="bi bi-person"></i> Mon profil</a></li>
       <li class="nav-item">
-        <a class="nav-link" routerLink="/dashboard" routerLinkActive="active">
-          <i class="bi bi-house"></i> Dashboard
-        </a>
-      </li>
-      <li class="nav-item">
-        <a class="nav-link" routerLink="/utilisateur/list" routerLinkActive="active">
-          <i class="bi bi-people"></i> Utilisateurs
-        </a>
-      </li>
-      <li class="nav-item">
-        <a class="nav-link" routerLink="/compteur/list" routerLinkActive="active">
-          <i class="bi bi-speedometer2"></i> Compteurs
-        </a>
-      </li>
-      <li class="nav-item">
-        <a class="nav-link" routerLink="/releve/list" routerLinkActive="active">
-          <i class="bi bi-journal-text"></i> Relevés
-        </a>
-      </li>
-      <li class="nav-item">
-        <a class="nav-link" routerLink="/facture/list" routerLinkActive="active">
-          <i class="bi bi-receipt"></i> Factures
-        </a>
-      </li>
-      <li class="nav-item">
-        <a class="nav-link" routerLink="/payement/list" routerLinkActive="active">
-          <i class="bi bi-credit-card"></i> Paiements
-        </a>
-      </li>
-      <li class="nav-item">
-        <a class="nav-link text-danger" (click)="seDeconnecter()">
+        <a class="nav-link text-danger" (click)="seDeconnecter()" style="cursor:pointer">
           <i class="bi bi-box-arrow-right"></i> Se Déconnecter
         </a>
       </li>

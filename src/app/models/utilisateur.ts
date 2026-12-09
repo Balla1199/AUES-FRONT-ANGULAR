@@ -15,4 +15,6 @@ export interface UtilisateurInscription {
   telephone: string;
   password: string;
   role: string;
+  /** Code d'un compteur inactif à rattacher (facultatif). */
+  numeroCompteur?: string;
 }

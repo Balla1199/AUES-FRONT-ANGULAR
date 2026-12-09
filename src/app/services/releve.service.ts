@@ -17,7 +17,7 @@ export class ReleveService {
 
   /** POST /releves {numero_compteur, valLorsRelev, tarif} — facture auto-générée. */
   ajouter(dto: { numero_compteur: string; valLorsRelev: number; tarif: number }): Observable<string> {
-    return this.http.post<string>(BASE_URL + '/releves', dto);
+    return this.http.post(BASE_URL + '/releves', dto, { responseType: 'text' });
   }
 
   supprimer(id: number): Observable<string> {
